@@ -1,0 +1,47 @@
+{
+  "name": "n8n-nodes-intesta",
+  "version": "0.1.0",
+  "description": "Read public attested business facts and passports from Intesta",
+  "license": "MIT",
+  "author": {
+    "name": "DC ESCRYPT SL",
+    "email": "hello@intesta.io"
+  },
+  "homepage": "https://intesta.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentlabbusiness/n8n-nodes-intesta.git"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "intesta"
+  ],
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && cp nodes/Intesta/*.svg dist/nodes/Intesta/",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "n8n-workflow": "2.41.2",
+    "typescript": "5.9.3"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [],
+    "nodes": [
+      "dist/nodes/Intesta/Intesta.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

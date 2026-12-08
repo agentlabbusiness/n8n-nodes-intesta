@@ -1,0 +1,162 @@
+{
+  "name": "Intesta: facts, review or request failure (HTTP) v1",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f0"
+    },
+    {
+      "name": "Ask Intesta",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://intesta.io/api/v1/entities/smoozypool.es/ask",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"channel\":\"agent\",\"question\":\"What is the verified lunar hotel booking deposit?\"}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "position": [
+        220,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f2",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Fresh evidence available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c755caaa-258d-49cc-a771-571f79dc503f",
+              "leftValue": "={{ $json.outcome === \"answered\" && $json.refused === false && $json.stale === false && Array.isArray($json.facts) && $json.facts.length > 0 && $json.facts.every(f => f && [\"owner_claimed\", \"document_backed\", \"independently_verified\"].includes(f.evidence_class)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        440,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -60
+      ],
+      "id": "066e8849-5425-486f-9a6c-350619bf1274",
+      "name": "Use facts"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        80
+      ],
+      "id": "4bda5dc5-1652-4ab5-ab5c-443ff7ce6245",
+      "name": "Review fact result"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        220
+      ],
+      "id": "cd8af051-a92a-4f6a-a37b-69ac919bf65e",
+      "name": "Report request failure"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Ask Intesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Intesta": {
+      "main": [
+        [
+          {
+            "node": "Fresh evidence available?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report request failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fresh evidence available?": {
+      "main": [
+        [
+          {
+            "node": "Use facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review fact result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

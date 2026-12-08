@@ -1,0 +1,28 @@
+# Intesta for n8n (candidate)
+Read-only community-node candidate for Intesta's public registry. It is not published to npm and not a verified n8n Community Node. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
+
+## Operations
+- **Search** finds published entries with a query and optional limit/offset.
+- **Get Facts** reads the public facts list for a DNS hostname. This is not a signed passport.
+- **Get Passport** invokes the public native Intesta MCP tool. It returns the passport envelope intact, including a signature only when Intesta supplied one. The node does not independently verify the signature.
+- **Ask** sends a question in the agent channel and returns the original evidence/refusal envelope. Branch on its `outcome` or `refused`, not text. Only the exact `answered` outcome should be treated as a current answer by default. An unknown domain can be HTTP 404; stale/unattested business outcomes are distinct from transport errors.
+
+Never send credentials, customer records or secrets in search terms or questions. The service URL is fixed to `https://intesta.io`. Access to any authority-protected endpoints, writes, ingestion, evidence mutation, decisions and payments is out of scope.
+
+## Local validation
+1. Run `npm ci`, `npm test` and `npm pack --dry-run` with a supported Node version.
+2. Install a locally built tarball only on a disposable self-hosted n8n instance or load it as a custom development node. Import `examples/intesta-community-read.json` and run the manual trigger. No credentials or production side effects are needed.
+3. For n8n without the candidate installed, import `examples/intesta-refusal-builtin.json`. This example sends a public synthetic question to the built-in HTTP Request node and demonstrates the explicit refusal branch. Use a valid published domain for either example.
+4. Review the [public Intesta docs](https://intesta.io/developers) and [response contract](https://intesta.io/docs).
+
+## Facts-or-review examples v1
+
+The two credential-free demos are `examples/intesta-facts-or-review-v1.json` (built-in HTTP Request) and `examples/intesta-node-routing-v1.json` (candidate node). Both start manually and use a harmless unsupported public question by default. Change the question to suit a known published domain. They perform no downstream action.
+
+- **Use facts** requires `answered`, explicit `refused:false` and `stale:false`, nonempty facts, and a known evidence class: `owner_claimed`, `document_backed`, or `independently_verified`. Those are not equivalent assurance levels: keep each label and source.
+- **Review fact result** receives business refusals, stale or incomplete responses, and a public `auto_collected` fact even when Intesta returns `answered`. This is a conservative workflow policy, not a change to the Intesta API.
+- **Report request failure** receives HTTP or transport errors separately. An unknown domain (HTTP 404) is not the same as a missing fact on a known domain (HTTP 200 refusal).
+
+Use `test/run-matrix-e2e.sh` for the network-isolated real n8n runtime test. With `INTESTA_CORE_CAPTURE` it replays exact synthetic response envelopes captured from the verified PostgreSQL-backed core. Only HTTP 503 and timeout are transport injections. There is no Saim or Apify dependency.
+
+The publish workflow is preparation only. Before a release, confirm the official repository URL, npm ownership/trusted publishing and approval requirements. Do not claim n8n verified status unless the n8n Creator Portal has approved and lists this exact package.

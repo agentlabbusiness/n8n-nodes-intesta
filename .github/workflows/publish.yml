@@ -1,0 +1,85 @@
+# Owner-reviewed draft; no automatic tag trigger. Do not copy to a remote
+# repository before owner approves the public source and release plan.
+name: Intesta — review or publish exact npm archive
+on:
+  workflow_dispatch:
+    inputs:
+      route:
+        type: choice
+        description: Review builds locally in CI; the other options publish publicly.
+        options:
+          - review
+          - first-release
+          - trusted-publisher
+        default: review
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: intesta-package-release-v0-1-0
+  cancel-in-progress: false
+jobs:
+  review:
+    if: inputs.route == 'review'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install --global npm@11.19.1
+      - run: scripts/build-release.sh
+  publish:
+    if: inputs.route != 'review' && vars.INTESTA_ALLOW_PUBLICATION == 'YES'
+    runs-on: ubuntu-latest
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Confirm protected target identity
+        shell: bash
+        env:
+          APPROVED_RELEASE_COMMIT: ${{ vars.INTESTA_APPROVED_RELEASE_COMMIT }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = agentlabbusiness/n8n-nodes-intesta
+          test "$GITHUB_REF" = refs/tags/v0.1.0
+          [[ "${APPROVED_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$APPROVED_RELEASE_COMMIT"
+      - name: Build and verify exact archive with no publish credential exposed
+        run: |
+          npm install --global npm@11.19.1
+          scripts/build-release.sh
+      - name: Require immutable version not already public
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}'             -H 'cache-control: no-cache' https://registry.npmjs.org/n8n-nodes-intesta/0.1.0)"
+          test "$status" = 404 || { echo "Expected no existing exact version; got HTTP $status. Do not publish."; exit 1; }
+      - name: Authorized bootstrap (new package; hosted provenance)
+        if: inputs.route == 'first-release'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${NODE_AUTH_TOKEN:-}"
+          npm publish ./n8n-nodes-intesta-0.1.0.tgz --access public --provenance --ignore-scripts
+      - name: Established trusted publisher (OIDC; provenance automatically generated)
+        if: inputs.route == 'trusted-publisher'
+        run: npm publish ./n8n-nodes-intesta-0.1.0.tgz --access public --ignore-scripts
+      - name: Hand off to separate read-only registry verification
+        run: echo "Run verify-publication.yml as a separate read-only operation. A delayed registry read is not permission to republish."

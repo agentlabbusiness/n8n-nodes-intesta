@@ -1,0 +1,125 @@
+{
+  "name": "Intesta public read (custom candidate)",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f0"
+    },
+    {
+      "name": "Search Registry",
+      "type": "n8n-nodes-intesta.intesta",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "search",
+        "query": "smoozypool.es",
+        "limit": 10,
+        "offset": 0
+      },
+      "position": [
+        220,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f2"
+    },
+    {
+      "name": "Read Public Facts",
+      "type": "n8n-nodes-intesta.intesta",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "getFacts",
+        "domain": "smoozypool.es"
+      },
+      "position": [
+        440,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f3"
+    },
+    {
+      "name": "Read Public Passport",
+      "type": "n8n-nodes-intesta.intesta",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "getPassport",
+        "domain": "smoozypool.es"
+      },
+      "position": [
+        660,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f4"
+    },
+    {
+      "name": "Ask Unsupported Fact",
+      "type": "n8n-nodes-intesta.intesta",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "ask",
+        "domain": "smoozypool.es",
+        "question": "What is the verified lunar hotel booking deposit?"
+      },
+      "position": [
+        880,
+        0
+      ],
+      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f5"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search Registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Registry": {
+      "main": [
+        [
+          {
+            "node": "Read Public Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Public Facts": {
+      "main": [
+        [
+          {
+            "node": "Read Public Passport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Public Passport": {
+      "main": [
+        [
+          {
+            "node": "Ask Unsupported Fact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

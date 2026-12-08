@@ -1,0 +1,75 @@
+[
+  {
+    "id": "valid-attested",
+    "code": 200,
+    "route": "Use facts",
+    "outcome": "answered",
+    "evidenceClass": "independently_verified"
+  },
+  {
+    "id": "valid-owner-claimed",
+    "code": 200,
+    "route": "Use facts",
+    "outcome": "answered",
+    "evidenceClass": "owner_claimed"
+  },
+  {
+    "id": "valid-document-backed",
+    "code": 200,
+    "route": "Use facts",
+    "outcome": "answered",
+    "evidenceClass": "document_backed"
+  },
+  {
+    "id": "unknown-fact",
+    "code": 200,
+    "route": "Review fact result",
+    "outcome": "refused_not_attested"
+  },
+  {
+    "id": "unattested-public",
+    "code": 200,
+    "route": "Review fact result",
+    "outcome": "answered",
+    "evidenceClass": "auto_collected"
+  },
+  {
+    "id": "unattested-private",
+    "code": 200,
+    "route": "Review fact result",
+    "outcome": "refused_not_attested"
+  },
+  {
+    "id": "hard-expired",
+    "code": 200,
+    "route": "Review fact result",
+    "outcome": "refused_not_attested"
+  },
+  {
+    "id": "revoked",
+    "code": 200,
+    "route": "Review fact result",
+    "outcome": "refused_not_attested"
+  },
+  {
+    "id": "legacy-stale",
+    "code": 200,
+    "route": "Review fact result",
+    "outcome": "refused_stale"
+  },
+  {
+    "id": "unknown-domain",
+    "code": 404,
+    "route": "Report request failure"
+  },
+  {
+    "id": "unavailable",
+    "code": 503,
+    "route": "Report request failure"
+  },
+  {
+    "id": "timeout",
+    "code": null,
+    "route": "Report request failure"
+  }
+]

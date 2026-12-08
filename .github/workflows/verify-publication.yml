@@ -1,0 +1,38 @@
+name: Intesta — verify immutable npm publication (read-only)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Validate registry bytes and supplied provenance identity
+        shell: bash
+        env:
+          APPROVED_RELEASE_COMMIT: ${{ vars.INTESTA_APPROVED_RELEASE_COMMIT }}
+        run: |
+          set -euo pipefail
+          [[ "${APPROVED_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-list -n 1 refs/tags/v0.1.0)" = "$APPROVED_RELEASE_COMMIT"
+          node scripts/verify-registry.mjs "$APPROVED_RELEASE_COMMIT"
+      - name: Verify npm's registry signatures and attestations in a disposable install
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.19.1
+          work="$(mktemp -d)"
+          cd "$work"
+          npm init -y >/dev/null
+          npm install n8n-nodes-intesta@0.1.0 --save-exact --ignore-scripts --legacy-peer-deps --no-audit
+          npm audit signatures
+      - name: Run official package scanner against the exact registry version
+        run: npx --yes @n8n/scan-community-package@0.40.0 n8n-nodes-intesta@0.1.0
