@@ -1,0 +1,58 @@
+{
+  "name": "Intesta \u2014 get a public passport with built-in MCP Client",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1dbd6682-6d0d-4076-ac9f-62ba381ae1e0",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "https://intesta.io/mcp",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "get_passport"
+        },
+        "inputMode": "json",
+        "jsonInput": "{\"entity_domain\":\"intesta.io\"}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "b8099b1b-3700-4a69-9453-f5fcc324c86a",
+      "name": "Get Public Passport",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Public Passport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

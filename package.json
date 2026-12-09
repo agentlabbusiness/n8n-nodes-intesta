@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-intesta",
-  "version": "0.1.1",
-  "description": "Read public attested business facts and passports from Intesta",
+  "version": "0.1.2",
+  "description": "Search and read public evidence-backed business facts from Intesta",
   "license": "MIT",
   "author": {
     "name": "DC ESCRYPT SL",

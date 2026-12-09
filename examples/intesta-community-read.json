@@ -43,20 +43,6 @@
       "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f3"
     },
     {
-      "name": "Read Public Passport",
-      "type": "n8n-nodes-intesta.intesta",
-      "typeVersion": 1,
-      "parameters": {
-        "operation": "getPassport",
-        "domain": "smoozypool.es"
-      },
-      "position": [
-        660,
-        0
-      ],
-      "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f4"
-    },
-    {
       "name": "Ask Unsupported Fact",
       "type": "n8n-nodes-intesta.intesta",
       "typeVersion": 1,
@@ -96,17 +82,6 @@
       ]
     },
     "Read Public Facts": {
-      "main": [
-        [
-          {
-            "node": "Read Public Passport",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Read Public Passport": {
       "main": [
         [
           {

@@ -1,4 +1,7 @@
 # Intesta for n8n
+
+> The 0.1.2 candidate uses REST only: Search, Get Facts and Ask. For a full public passport, import the [built-in MCP Client workflow](examples/intesta-passport-builtin-mcp.json). If a 0.1.1 workflow used Get Passport, replace that step before upgrading. Inspect the built-in node output and adapt downstream mappings; the built-in client does not establish independent verification of the business claims.
+
 Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not officially verified by n8n**. The submission is at **Changes required** after automated pre-checks. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
 
 For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta@0.1.1`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
@@ -6,7 +9,6 @@ For self-hosted n8n, use **Settings → Community nodes → Install**, then ente
 ## Operations
 - **Search** finds published entries with a query and optional limit/offset.
 - **Get Facts** reads the public facts list for a DNS hostname. This is not a signed passport.
-- **Get Passport** invokes the public native Intesta MCP tool. It returns the passport envelope intact, including a signature only when Intesta supplied one. The node does not independently verify the signature.
 - **Ask** sends a question in the agent channel and returns the original evidence/refusal envelope. Branch on its `outcome` or `refused`, not text. Only the exact `answered` outcome should be treated as a current answer by default. An unknown domain can be HTTP 404; stale/unattested business outcomes are distinct from transport errors.
 
 Never send credentials, customer records or secrets in search terms or questions. The service URL is fixed to `https://intesta.io`. Access to any authority-protected endpoints, writes, ingestion, evidence mutation, decisions and payments is out of scope.

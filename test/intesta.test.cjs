@@ -1,8 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const {Intesta, decodePassport}=require('../dist/nodes/Intesta/Intesta.node');
-const signedFixture = {entity:'test.example',attestation:{level:'A1'},facts:[{id:'sample'}],passport_hash:'example-only',signature:{sig:'synthetic'}};
-const rpc = result => ({jsonrpc:'2.0',id:2,result});
+const {Intesta}=require('../dist/nodes/Intesta/Intesta.node');
 const run = async (rows, handler, continuing=false) => {
  const requests=[];
  const out=await new Intesta().execute.call({
@@ -33,22 +31,9 @@ test('Facts are not confused with signed Passport',async()=>{
  const {out,requests}=await run([{operation:'getFacts',domain:'test.example'}],()=>facts);
  assert.deepEqual(out[0].json,facts);assert.match(requests[0].url,/\/facts$/);
 });
-test('Get Passport calls existing MCP handshake and preserves the complete signature payload',async()=>{
- const {out,requests}=await run([{operation:'getPassport',domain:'test.example'}],o=>{
-  if(o.body.method==='initialize')return rpc({protocolVersion:'2025-03-26'});
-  if(o.body.method==='notifications/initialized')return '';
-  return rpc({structuredContent:signedFixture,content:[{type:'text',text:'not selected'}]});
- });
- assert.deepEqual(out[0].json,signedFixture);
- assert.deepEqual(requests.map(x=>x.body.method),['initialize','notifications/initialized','tools/call']);
- assert.deepEqual(requests[2].body.params,{name:'get_passport',arguments:{entity_domain:'test.example'}});
- assert.ok(requests.every(x=>x.url==='https://intesta.io/mcp'));
-});
-test('Accept MCP text fallback but reject malformed or ambiguous content',()=>{
- assert.deepEqual(decodePassport(rpc({content:[{type:'text',text:JSON.stringify(signedFixture)}]})),signedFixture);
- assert.throws(()=>decodePassport(rpc({content:[{type:'text',text:'{}'},{type:'text',text:'{}'}]})),/structure/);
- assert.throws(()=>decodePassport(rpc({isError:true})),/could not return/);
- assert.throws(()=>decodePassport({error:{code:-32602}}),/JSON-RPC/);
+test('Legacy Get Passport gives a migration error before any call',async()=>{
+ const {out,requests}=await run([{operation:'getPassport',domain:'test.example'}],()=>null,true);
+ assert.equal(requests.length,0); assert.match(out[0].json.error,/built-in n8n MCP Client/);
 });
 test('Invalid domains, unsupported operations and invalid limits are rejected before I/O', async()=>{
  const rows=[{operation:'getFacts',domain:'https://test.example'},{operation:'missing'},{operation:'search',query:'x',limit:Infinity,offset:0}];

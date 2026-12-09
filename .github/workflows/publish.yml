@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: intesta-package-release-v0-1-1
+  group: intesta-package-release-v0-1-2
   cancel-in-progress: false
 jobs:
   review:
@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = agentlabbusiness/n8n-nodes-intesta
-          test "$GITHUB_REF" = refs/tags/v0.1.1
+          test "$GITHUB_REF" = refs/tags/v0.1.2
           [[ "${APPROVED_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$APPROVED_RELEASE_COMMIT"
       - name: Build and verify exact archive with no publish credential exposed
@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          status="$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}'             -H 'cache-control: no-cache' https://registry.npmjs.org/n8n-nodes-intesta/0.1.1)"
+          status="$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}'             -H 'cache-control: no-cache' https://registry.npmjs.org/n8n-nodes-intesta/0.1.2)"
           test "$status" = 404 || { echo "Expected no existing exact version; got HTTP $status. Do not publish."; exit 1; }
       - name: Authorized bootstrap (new package; hosted provenance)
         if: inputs.route == 'first-release'
@@ -77,9 +77,9 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${NODE_AUTH_TOKEN:-}"
-          npm publish ./n8n-nodes-intesta-0.1.1.tgz --access public --provenance --ignore-scripts
+          npm publish ./n8n-nodes-intesta-0.1.2.tgz --access public --provenance --ignore-scripts
       - name: Established trusted publisher (OIDC; provenance automatically generated)
         if: inputs.route == 'trusted-publisher'
-        run: npm publish ./n8n-nodes-intesta-0.1.1.tgz --access public --ignore-scripts
+        run: npm publish ./n8n-nodes-intesta-0.1.2.tgz --access public --ignore-scripts
       - name: Hand off to separate read-only registry verification
         run: echo "Run verify-publication.yml as a separate read-only operation. A delayed registry read is not permission to republish."

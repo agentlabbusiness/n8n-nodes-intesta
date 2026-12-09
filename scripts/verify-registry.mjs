@@ -57,8 +57,8 @@ const parse=(bytes)=>JSON.parse(bytes.toString('utf8'));
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const commit=process.argv[2]??'';
   if(!/^[a-f0-9]{40}$/.test(commit))fail('Supply the approved 40-character release commit.');
-  const locked={name:'n8n-nodes-intesta',version:'0.1.1',repository:'agentlabbusiness/n8n-nodes-intesta',comment:'exact owner-reviewed archive',
-    digest:'676e0700150ebdbbd3ff04f935bc74d3ecc1446d8f6113e69b17eeeda270323d',commit};
+  const locked={name:'n8n-nodes-intesta',version:'0.1.2',repository:'agentlabbusiness/n8n-nodes-intesta',comment:'exact owner-reviewed archive',
+    digest:'b2a4f3e59876e799a778ccd9f038a2791e1af82356a7d4963f0c9819453635af',commit};
   const base=registry+'/'+locked.name;
   const [meta,att,bytes]=await Promise.all([
     boundedRead(base+'/'+locked.version),
