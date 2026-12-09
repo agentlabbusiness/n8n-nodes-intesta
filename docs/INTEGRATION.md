@@ -6,7 +6,7 @@ Start with the [built-in integration guide](https://github.com/agentlabbusiness/
 |---|---|
 | Built-in HTTP Request | Public facts, trust checks and evidence-grounded questions; no dedicated node is required. Inspect structured outcome and separate HTTP failures. |
 | Native MCP | Connect to `https://intesta.io/mcp` over Streamable HTTP. Use `entity_domain` in native `ask` and `get_passport`; check the discovered tool schema. |
-| Community package | [`n8n-nodes-intesta@0.1.1`](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) is published on npm with build provenance; official n8n verification has not been granted. |
+| Community package | [`n8n-nodes-intesta@0.1.1`](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) is published on npm with build provenance; Submitted for official n8n verification; the automated pre-check returned Changes required. |
 
 The dedicated community node has four read operations: Search, Get Facts, Get Passport and Ask. The passport operation uses MCP; it may return an Intesta signature, but the node does not independently verify that signature. An A1 domain-control result or an owner-claimed fact is not independent verification of the business fact.
 

@@ -1,5 +1,5 @@
 # Intesta for n8n
-Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not yet officially verified by n8n**. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
+Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not officially verified by n8n**. The submission is at **Changes required** after automated pre-checks. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
 
 For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta@0.1.1`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
 
