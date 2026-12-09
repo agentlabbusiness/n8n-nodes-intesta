@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "${APPROVED_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]]
-          test "$(git rev-list -n 1 refs/tags/v0.1.0)" = "$APPROVED_RELEASE_COMMIT"
+          test "$(git rev-list -n 1 refs/tags/v0.1.1)" = "$APPROVED_RELEASE_COMMIT"
           node scripts/verify-registry.mjs "$APPROVED_RELEASE_COMMIT"
       - name: Verify npm's registry signatures and attestations in a disposable install
         shell: bash
@@ -32,7 +32,7 @@ jobs:
           work="$(mktemp -d)"
           cd "$work"
           npm init -y >/dev/null
-          npm install n8n-nodes-intesta@0.1.0 --save-exact --ignore-scripts --legacy-peer-deps --no-audit
+          npm install n8n-nodes-intesta@0.1.1 --save-exact --ignore-scripts --legacy-peer-deps --no-audit
           npm audit signatures
       - name: Run official package scanner against the exact registry version
-        run: npx --yes @n8n/scan-community-package@0.40.0 n8n-nodes-intesta@0.1.0
+        run: npx --yes @n8n/scan-community-package@0.40.0 n8n-nodes-intesta@0.1.1
