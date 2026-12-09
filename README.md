@@ -1,5 +1,7 @@
-# Intesta for n8n (candidate)
-Read-only community-node candidate for Intesta's public registry. It is not published to npm and not a verified n8n Community Node. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
+# Intesta for n8n
+Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not yet officially verified by n8n**. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
+
+For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta@0.1.1`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
 
 ## Operations
 - **Search** finds published entries with a query and optional limit/offset.
@@ -12,12 +14,12 @@ Never send credentials, customer records or secrets in search terms or questions
 ## Local validation
 1. Run `npm ci`, `npm test` and `npm pack --dry-run` with a supported Node version.
 2. Install a locally built tarball only on a disposable self-hosted n8n instance or load it as a custom development node. Import `examples/intesta-community-read.json` and run the manual trigger. No credentials or production side effects are needed.
-3. For n8n without the candidate installed, import `examples/intesta-refusal-builtin.json`. This example sends a public synthetic question to the built-in HTTP Request node and demonstrates the explicit refusal branch. Use a valid published domain for either example.
+3. For n8n without the community node installed, import `examples/intesta-refusal-builtin.json`. This example sends a public synthetic question to the built-in HTTP Request node and demonstrates the explicit refusal branch. Use a valid published domain for either example.
 4. Review the [public Intesta docs](https://intesta.io/developers) and [response contract](https://intesta.io/docs).
 
 ## Facts-or-review examples v1
 
-The two credential-free demos are `examples/intesta-facts-or-review-v1.json` (built-in HTTP Request) and `examples/intesta-node-routing-v1.json` (candidate node). Both start manually and use a harmless unsupported public question by default. Change the question to suit a known published domain. They perform no downstream action.
+The two credential-free demos are `examples/intesta-facts-or-review-v1.json` (built-in HTTP Request) and `examples/intesta-node-routing-v1.json` (community node). Both start manually and use a harmless unsupported public question by default. Change the question to suit a known published domain. They perform no downstream action.
 
 - **Use facts** requires `answered`, explicit `refused:false` and `stale:false`, nonempty facts, and a known evidence class: `owner_claimed`, `document_backed`, or `independently_verified`. Those are not equivalent assurance levels: keep each label and source.
 - **Review fact result** receives business refusals, stale or incomplete responses, and a public `auto_collected` fact even when Intesta returns `answered`. This is a conservative workflow policy, not a change to the Intesta API.
@@ -25,4 +27,4 @@ The two credential-free demos are `examples/intesta-facts-or-review-v1.json` (bu
 
 Use `test/run-matrix-e2e.sh` for the network-isolated real n8n runtime test. With `INTESTA_CORE_CAPTURE` it replays exact synthetic response envelopes captured from the verified PostgreSQL-backed core. Only HTTP 503 and timeout are transport injections. There is no Saim or Apify dependency.
 
-The publish workflow is preparation only. Before a release, confirm the official repository URL, npm ownership/trusted publishing and approval requirements. Do not claim n8n verified status unless the n8n Creator Portal has approved and lists this exact package.
+[GitHub publication record](https://github.com/agentlabbusiness/n8n-nodes-intesta/actions/runs/48391170243). npm provenance verifies the source of the package, not the content of an Intesta passport or n8n's approval.
