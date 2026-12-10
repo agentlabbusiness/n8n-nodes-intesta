@@ -33,6 +33,10 @@ jobs:
           package-manager-cache: false
       - run: npm install --global npm@11.19.1
       - run: scripts/build-release.sh --measure
+      - name: Install disposable n8n runtime
+        run: npm install --prefix runtime --no-save --no-audit --no-fund n8n@2.41.5 nock@14.0.10 flatted@3.4.2
+      - name: Exercise all four operations in isolated self-hosted n8n
+        run: bash test/run-isolated-e2e.sh
   publish:
     if: inputs.route != 'review' && vars.INTESTA_ALLOW_PUBLICATION == 'YES'
     runs-on: ubuntu-latest
