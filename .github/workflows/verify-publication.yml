@@ -35,4 +35,4 @@ jobs:
           npm install n8n-nodes-intesta@0.1.2 --save-exact --ignore-scripts --legacy-peer-deps --no-audit
           npm audit signatures
       - name: Run official package scanner against the exact registry version
-        run: npm_config_ignore_scripts=true npx --yes @n8n/scan-community-package@1.6.0 n8n-nodes-intesta@0.1.2
+        run: npm_config_ignore_scripts=true npx --yes @n8n/scan-community-package@1.6.1 n8n-nodes-intesta@0.1.2

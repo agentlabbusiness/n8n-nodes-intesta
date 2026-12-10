@@ -31,9 +31,19 @@ test('Facts are not confused with signed Passport',async()=>{
  const {out,requests}=await run([{operation:'getFacts',domain:'test.example'}],()=>facts);
  assert.deepEqual(out[0].json,facts);assert.match(requests[0].url,/\/facts$/);
 });
-test('Legacy Get Passport gives a migration error before any call',async()=>{
+test('Passport Descriptor fetches public HTTP and preserves signature and hash unchanged',async()=>{
+ const payload={domain:'test.example',attestation:{level:'A1'},passport_hash:'sample',signature:{sig:'synthetic'},facts_count:2};
+ const {out,requests}=await run([{operation:'getPassportDescriptor',domain:'Test.Example'}],()=>payload);
+ assert.deepEqual(out[0].json,payload);
+ assert.equal(requests[0].url,'https://intesta.io/.well-known/intesta/test.example');
+ assert.equal(requests[0].method,'GET');
+ assert.equal(out[0].json.facts,undefined);
+ await assert.rejects(run([{operation:'getPassportDescriptor',domain:'test.example'}],()=>({domain:'wrong.example'})),/Invalid Intesta passport descriptor/);
+});
+test('A legacy Get Passport workflow is rejected before I/O', async()=> {
  const {out,requests}=await run([{operation:'getPassport',domain:'test.example'}],()=>null,true);
- assert.equal(requests.length,0); assert.match(out[0].json.error,/built-in n8n MCP Client/);
+ assert.equal(requests.length,0);
+ assert.match(out[0].json.error,/moved to the built-in n8n MCP Client/);
 });
 test('Invalid domains, unsupported operations and invalid limits are rejected before I/O', async()=>{
  const rows=[{operation:'getFacts',domain:'https://test.example'},{operation:'missing'},{operation:'search',query:'x',limit:Infinity,offset:0}];

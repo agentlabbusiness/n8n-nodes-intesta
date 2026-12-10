@@ -13,6 +13,9 @@ function value(name) {return entries[name][0].data.main[0][0].json;}
 if(mode==='custom'){
  assert.equal(value('Search Registry').count,1);
  assert.equal(value('Read Public Facts').facts[0].statement,'synthetic fact');
+ assert.equal(value('Read Passport Descriptor').passport_hash,'test-fixture');
+ assert.equal(value('Read Passport Descriptor').signature.sig,'synthetic');
+ assert.equal(value('Read Passport Descriptor').facts,undefined);
  assert.equal(value('Ask Unsupported Fact').outcome,'refused_not_attested');
 }else{
  assert.equal(value('Refused - route for review').refused,true);

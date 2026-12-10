@@ -1,6 +1,6 @@
 # Intesta for n8n
 
-> The 0.1.2 candidate uses REST only: Search, Get Facts and Ask. For a full public passport, import the [built-in MCP Client workflow](examples/intesta-passport-builtin-mcp.json). If a 0.1.1 workflow used Get Passport, replace that step before upgrading. Inspect the built-in node output and adapt downstream mappings; the built-in client does not establish independent verification of the business claims.
+> The 0.1.2 candidate uses REST only: Search, Get Facts, Get Passport Descriptor and Ask. The REST descriptor returns the passport hash, attestation and signature when supplied, without fact rows. It does not independently verify the signature. For a full public passport, import the [built-in MCP Client workflow](examples/intesta-passport-builtin-mcp.json). If a 0.1.1 workflow used Get Passport, replace that step before upgrading. Inspect the built-in node output and adapt downstream mappings; the built-in client does not establish independent verification of the business claims.
 
 Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not officially verified by n8n**. The submission is at **Changes required** after automated pre-checks. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
 
