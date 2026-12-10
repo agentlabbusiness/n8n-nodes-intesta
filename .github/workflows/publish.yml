@@ -32,7 +32,7 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - run: npm install --global npm@11.19.1
-      - run: scripts/build-release.sh
+      - run: scripts/build-release.sh --measure
   publish:
     if: inputs.route != 'review' && vars.INTESTA_ALLOW_PUBLICATION == 'YES'
     runs-on: ubuntu-latest
