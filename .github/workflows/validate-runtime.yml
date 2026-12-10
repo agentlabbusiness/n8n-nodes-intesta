@@ -1,0 +1,20 @@
+name: Intesta — isolated n8n runtime
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c04f80417699197238
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+      - name: Install disposable n8n runtime and test dependencies
+        run: npm install --prefix runtime --no-save --no-audit --no-fund n8n@2.41.5 nock@14.0.10 flatted@3.4.2
+      - name: Execute four operations through real n8n on isolated fixtures
+        run: bash test/run-isolated-e2e.sh
