@@ -2,7 +2,7 @@
 set -euo pipefail
 version=0.1.2
 name=n8n-nodes-intesta
-digest=6ef26aad8cb5a5533946081848f59af8a6d98620e08c7dc97baa935bef624d94
+digest=a7bb9aaaa32502169f15afdc9d5542c49a0b5aedeabd58dd99f17e9d8893b1e4
 test "$(node -p 'require("./package.json").name')" = "$name"
 test "$(node -p 'require("./package.json").version')" = "$version"
 test "$(node -p 'process.version')" = v24.22.3
