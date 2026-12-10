@@ -43,11 +43,11 @@
       "id": "bdca60ec-a753-48cf-9c2a-c8349c5e08f3"
     },
     {
-      "name": "Read Passport Descriptor",
+      "name": "Read Full Passport",
       "type": "n8n-nodes-intesta.intesta",
       "typeVersion": 1,
       "parameters": {
-        "operation": "getPassportDescriptor",
+        "operation": "getPassport",
         "domain": "smoozypool.es"
       },
       "position": [
@@ -99,14 +99,14 @@
       "main": [
         [
           {
-            "node": "Read Passport Descriptor",
+            "node": "Read Full Passport",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read Passport Descriptor": {
+    "Read Full Passport": {
       "main": [
         [
           {

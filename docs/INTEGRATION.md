@@ -1,6 +1,6 @@
 # Intesta integration and release status
 
-> The 0.1.2 candidate uses REST only: Search, Get Facts, Get Passport Descriptor and Ask. The REST descriptor returns the passport hash, attestation and signature when supplied, without fact rows. It does not independently verify the signature. For a full public passport, import the [built-in MCP Client workflow](../examples/intesta-passport-builtin-mcp.json). If a 0.1.1 workflow used Get Passport, replace that step before upgrading. Inspect the built-in node output and adapt downstream mappings; the built-in client does not establish independent verification of the business claims.
+> The 0.1.2 candidate uses REST only: Search, Get Facts, Get Passport and Ask. Get Passport calls the canonical public HTTP endpoint and preserves the full facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature. Existing Get Passport n8n workflows keep the same operation and output contract. The built-in MCP Client remains supported separately.
 
 
 Start with the [built-in integration guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md) and its importable workflow. The public example defaults to a reserved fixture domain; replace it with a controlled test endpoint when validating decisions. A live unanswered question can create an owner-cabinet entry and trigger an email. Do not send synthetic refusal probes to someone else's live passport.
@@ -11,7 +11,7 @@ Start with the [built-in integration guide](https://github.com/agentlabbusiness/
 | Native MCP | Connect to `https://intesta.io/mcp` over Streamable HTTP. Use `entity_domain` in native `ask` and `get_passport`; check the discovered tool schema. |
 | Community package | [`n8n-nodes-intesta@0.1.1`](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) is published on npm with build provenance; Submitted for official n8n verification; the automated pre-check returned Changes required. |
 
-The 0.1.2 candidate has four operations: Search, Get Facts, Get Passport Descriptor and Ask. The built-in MCP Client workflow can retrieve the full passport separately. An A1 domain-control result or an owner-claimed fact is not independent verification of the business fact.
+The REST candidate provides all four operations. The full passport uses the same canonical payload as native MCP. An A1 domain-control result or an owner-claimed fact is not independent verification of the business fact.
 
 ## Validation scope
 

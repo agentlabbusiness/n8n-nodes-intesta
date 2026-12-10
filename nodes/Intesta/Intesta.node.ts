@@ -35,14 +35,14 @@ export class Intesta implements INodeType {
         options: [
           {name:'Ask',value:'ask',description:'Ask for evidence-backed facts with an explicit refusal when needed',action:'Ask about a business'},
           {name:'Get Facts',value:'getFacts',description:'Read the published facts for a domain',action:'Get published facts'},
-          {name:'Get Passport Descriptor',value:'getPassportDescriptor',description:'Read published passport metadata including a signature when present, without fact rows',action:'Get passport metadata'},
+          {name:'Get Passport',value:'getPassport',description:'Read the published passport with facts, attestation and signature when present',action:'Get the full public passport'},
           {name:'Search',value:'search',description:'Find published Intesta registry entries',action:'Search the public registry'},
         ],
       },
       {displayName:'Query',name:'query',type:'string',required:true,default:'',displayOptions:{show:{operation:['search']}},description:'Search term for the public Intesta registry'},
       {displayName:'Limit',name:'limit',type:'number',typeOptions:{minValue:1,maxValue:100,numberPrecision:0},default:50,displayOptions:{show:{operation:['search']}},description:'Max number of results to return'},
       {displayName:'Offset',name:'offset',type:'number',typeOptions:{minValue:0,numberPrecision:0},default:0,displayOptions:{show:{operation:['search']}},description:'Number of results to skip'},
-      {displayName:'Entity Domain',name:'domain',type:'string',required:true,default:'',placeholder:'intesta.io',displayOptions:{show:{operation:['ask','getFacts','getPassportDescriptor']}},description:'Public DNS hostname from the Intesta registry'},
+      {displayName:'Entity Domain',name:'domain',type:'string',required:true,default:'',placeholder:'intesta.io',displayOptions:{show:{operation:['ask','getFacts','getPassport']}},description:'Public DNS hostname from the Intesta registry'},
       {displayName:'Question',name:'question',type:'string',required:true,default:'',displayOptions:{show:{operation:['ask']}},description:'Question to ask about the public business facts'},
     ],
   };
@@ -60,20 +60,18 @@ export class Intesta implements INodeType {
           if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100 || !Number.isSafeInteger(offset) || offset < 0)
             throw new UnexpectedError('Invalid search pagination.');
           result = await this.helpers.httpRequest({url:origin + '/api/v1/search',method:'GET',qs:{q,limit,offset},json:true,timeout,disableFollowRedirect:true});
-        } else if (['getFacts','ask','getPassportDescriptor'].includes(op)) {
+        } else if (['getFacts','ask','getPassport'].includes(op)) {
           const host = entity(this.getNodeParameter('domain', item) as string);
           const base = origin + '/api/v1/entities/' + encodeURIComponent(host);
-          if (op === 'getPassportDescriptor') {
-            result = await this.helpers.httpRequest({url:origin+'/.well-known/intesta/'+encodeURIComponent(host),method:'GET',json:true,timeout,disableFollowRedirect:true});
-            if (!object(result) || result.domain !== host || typeof result.passport_hash !== 'string' || !object(result.attestation))
-              throw new UnexpectedError('Invalid Intesta passport descriptor.');
+          if (op === 'getPassport') {
+            result = await this.helpers.httpRequest({url:base+'/passport',method:'GET',json:true,timeout,disableFollowRedirect:true});
+            if (!object(result) || result.entity !== host || !Array.isArray(result.facts) || result.count !== result.facts.length || typeof result.passport_hash !== 'string' || !object(result.attestation))
+              throw new UnexpectedError('Invalid Intesta public passport.');
           } else if (op === 'getFacts') result = await this.helpers.httpRequest({url:base+'/facts',method:'GET',json:true,timeout,disableFollowRedirect:true});
           else {
             const question = bounded(this.getNodeParameter('question', item) as string, 'Question', 2000);
             result = await this.helpers.httpRequest({url:base+'/ask',method:'POST',body:{question,channel:'agent'},json:true,timeout,disableFollowRedirect:true});
           }
-        } else if (op === 'getPassport') {
-          throw new UnexpectedError('Get Passport moved to the built-in n8n MCP Client. Use the migration workflow linked in the Intesta node README.');
         } else throw new UnexpectedError('Unsupported Intesta operation.');
         if (!object(result)) throw new UnexpectedError('Intesta returned an unexpected response.');
         out.push({json: result, pairedItem:{item}});

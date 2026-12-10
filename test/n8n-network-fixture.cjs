@@ -7,7 +7,7 @@ const meta = { 'content-type': 'application/json' };
 nock.disableNetConnect();
 const scope = nock('https://intesta.io');
 if (process.env.INTESTA_FIXTURE_PATH === 'custom') {
- scope.get('/.well-known/intesta/'+domain).reply(200,{domain,attestation:{level:'A1'},facts_count:1,passport_hash:'test-fixture',signature:{sig:'synthetic'}},meta);
+ scope.get('/api/v1/entities/'+domain+'/passport').reply(200,{entity:domain,attestation:{level:'A1'},count:1,facts:[{statement:'synthetic fact',stale:false}],passport_hash:'test-fixture',signature:{sig:'synthetic'}},meta);
  scope.get('/api/v1/search').query({q:domain,limit:10,offset:0}).reply(200,{items:[{domain}],count:1},meta);
  scope.get('/api/v1/entities/'+domain+'/facts').reply(200,{entity:domain,facts:[{statement:'synthetic fact'}],count:1},meta);
 }
