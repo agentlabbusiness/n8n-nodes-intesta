@@ -1,13 +1,13 @@
 # Intesta for n8n
 
-> The 0.1.2 candidate uses REST only: Search, Get Facts, Get Passport and Ask. Get Passport calls the canonical public HTTP endpoint and preserves the full facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature. Existing Get Passport n8n workflows keep the same operation and output contract. The built-in MCP Client remains supported separately.
+> Version 0.1.3 uses REST only: Search, Get Facts, Get Passport and Ask. Get Passport calls the canonical public HTTP endpoint and preserves the full facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature. Existing Get Passport n8n workflows keep the same operation and output contract. The built-in MCP Client remains supported separately.
 
 Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not officially verified by n8n**. The submission is at **Changes required** after automated pre-checks. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
 
 For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta@0.1.1`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
 
 ## Operations
-- **Search** finds published entries with a query and optional limit/offset.
+- **Search** finds published entries with a query and optional limit/offset under Additional Options.
 - **Get Facts** reads the public facts list for a DNS hostname. This is not a signed passport.
 - **Ask** sends a question in the agent channel and returns the original evidence/refusal envelope. Branch on its `outcome` or `refused`, not text. Only the exact `answered` outcome should be treated as a current answer by default. An unknown domain can be HTTP 404; stale/unattested business outcomes are distinct from transport errors.
 

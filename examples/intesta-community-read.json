@@ -19,8 +19,10 @@
       "parameters": {
         "operation": "search",
         "query": "smoozypool.es",
-        "limit": 10,
-        "offset": 0
+        "additionalOptions": {
+          "limit": 10,
+          "offset": 0
+        }
       },
       "position": [
         220,

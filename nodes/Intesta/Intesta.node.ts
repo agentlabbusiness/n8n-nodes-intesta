@@ -40,8 +40,14 @@ export class Intesta implements INodeType {
         ],
       },
       {displayName:'Query',name:'query',type:'string',required:true,default:'',displayOptions:{show:{operation:['search']}},description:'Search term for the public Intesta registry'},
-      {displayName:'Limit',name:'limit',type:'number',typeOptions:{minValue:1,maxValue:100,numberPrecision:0},default:50,displayOptions:{show:{operation:['search']}},description:'Max number of results to return'},
-      {displayName:'Offset',name:'offset',type:'number',typeOptions:{minValue:0,numberPrecision:0},default:0,displayOptions:{show:{operation:['search']}},description:'Number of results to skip'},
+      {
+        displayName:'Additional Options',name:'additionalOptions',type:'collection',
+        placeholder:'Add Option',default:{},displayOptions:{show:{operation:['search']}},
+        options:[
+          {displayName:'Limit',name:'limit',type:'number',typeOptions:{minValue:1,maxValue:100,numberPrecision:0},default:50,description:'Max number of results to return'},
+          {displayName:'Offset',name:'offset',type:'number',typeOptions:{minValue:0,numberPrecision:0},default:0,description:'Number of results to skip'},
+        ],
+      },
       {displayName:'Entity Domain',name:'domain',type:'string',required:true,default:'',placeholder:'intesta.io',displayOptions:{show:{operation:['ask','getFacts','getPassport']}},description:'Public DNS hostname from the Intesta registry'},
       {displayName:'Question',name:'question',type:'string',required:true,default:'',displayOptions:{show:{operation:['ask']}},description:'Question to ask about the public business facts'},
     ],
@@ -55,9 +61,11 @@ export class Intesta implements INodeType {
         let result: unknown;
         if (op === 'search') {
           const q = bounded(this.getNodeParameter('query', item) as string, 'Query', 200);
-          const limit = this.getNodeParameter('limit', item) as number;
-          const offset = this.getNodeParameter('offset', item) as number;
-          if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100 || !Number.isSafeInteger(offset) || offset < 0)
+          const options = this.getNodeParameter('additionalOptions', item, {}) as JsonObject;
+          // Existing workflows can still carry flat pagination values and expressions.
+          const limit = options?.limit ?? this.getNodeParameter('limit', item, 50);
+          const offset = options?.offset ?? this.getNodeParameter('offset', item, 0);
+          if (typeof limit !== 'number' || typeof offset !== 'number' || !Number.isSafeInteger(limit) || limit < 1 || limit > 100 || !Number.isSafeInteger(offset) || offset < 0)
             throw new UnexpectedError('Invalid search pagination.');
           result = await this.helpers.httpRequest({url:origin + '/api/v1/search',method:'GET',qs:{q,limit,offset},json:true,timeout,disableFollowRedirect:true});
         } else if (['getFacts','ask','getPassport'].includes(op)) {

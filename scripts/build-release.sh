@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version=0.1.2
+version=0.1.3
 name=n8n-nodes-intesta
 digest=a7bb9aaaa32502169f15afdc9d5542c49a0b5aedeabd58dd99f17e9d8893b1e4
 test "$(node -p 'require("./package.json").name')" = "$name"

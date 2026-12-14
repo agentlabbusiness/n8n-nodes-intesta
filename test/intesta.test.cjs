@@ -4,7 +4,7 @@ const {Intesta}=require('../dist/nodes/Intesta/Intesta.node');
 const run = async (rows, handler, continuing=false) => {
  const requests=[];
  const out=await new Intesta().execute.call({
-  getInputData:()=>rows, getNodeParameter:(name, i)=>rows[i][name],
+  getInputData:()=>rows, getNodeParameter:(name, i, fallback)=>rows[i][name] ?? fallback,
   helpers:{httpRequest:async (options)=>{requests.push(options);return handler(options);}},
   getNode:()=>({name:'Intesta',type:'CUSTOM.intesta',typeVersion:1,id:'fixture-node',position:[0,0],parameters:{}}),
   continueOnFail:()=>continuing,
@@ -48,4 +48,18 @@ test('HTTP error uses n8n error path, not fake business refusal',async()=>{
  await assert.rejects(run([{operation:'ask',domain:'missing.example',question:'test'}],()=>{throw new Error('HTTP 404 entity_not_found');}),/entity_not_found/);
  const {out}=await run([{operation:'ask',domain:'missing.example',question:'test'}],()=>{throw new Error('HTTP 404 entity_not_found');},true);
  assert.match(out[0].json.error,/404/);assert.equal(out[0].json.refused,undefined);
+});
+
+test('Search uses optional nested pagination, preserves legacy options and applies defaults', async()=>{
+ const rows=[
+  {operation:'search',query:'nested',additionalOptions:{limit:8,offset:4},limit:3,offset:2},
+  {operation:'search',query:'legacy',limit:7,offset:5},
+  {operation:'search',query:'default'},
+ ];
+ const {requests}=await run(rows,()=>({count:0}));
+ assert.deepEqual(requests.map(r=>r.qs),[
+  {q:'nested',limit:8,offset:4},
+  {q:'legacy',limit:7,offset:5},
+  {q:'default',limit:50,offset:0},
+ ]);
 });

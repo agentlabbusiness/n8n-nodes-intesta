@@ -1,6 +1,6 @@
 # Intesta integration and release status
 
-> The 0.1.2 candidate uses REST only: Search, Get Facts, Get Passport and Ask. Get Passport calls the canonical public HTTP endpoint and preserves the full facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature. Existing Get Passport n8n workflows keep the same operation and output contract. The built-in MCP Client remains supported separately.
+> Version 0.1.3 uses REST only: Search, Get Facts, Get Passport and Ask. Get Passport calls the canonical public HTTP endpoint and preserves the full facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature. Existing Get Passport n8n workflows keep the same operation and output contract. The built-in MCP Client remains supported separately.
 
 
 Start with the [built-in integration guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md) and its importable workflow. The public example defaults to a reserved fixture domain; replace it with a controlled test endpoint when validating decisions. A live unanswered question can create an owner-cabinet entry and trigger an email. Do not send synthetic refusal probes to someone else's live passport.
