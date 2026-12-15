@@ -2,6 +2,8 @@
 
 Read-only community node for Intesta's public registry. It uses REST through n8n's built-in request helper and needs no Intesta credentials or additional runtime packages. The built-in MCP Client is supported separately.
 
+**Approved by n8n.** n8n approved version 0.1.4. The [package is available on npm](https://www.npmjs.com/package/n8n-nodes-intesta) for self-hosted n8n. The public listing and in-editor installation on n8n Cloud are pending n8n’s rollout.
+
 For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
 
 ## Operations
