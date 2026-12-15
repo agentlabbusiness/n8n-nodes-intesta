@@ -1,14 +1,13 @@
 # Intesta for n8n
 
-> Version 0.1.3 uses REST only: Search, Get Facts, Get Passport and Ask. Get Passport calls the canonical public HTTP endpoint and preserves the full facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature. Existing Get Passport n8n workflows keep the same operation and output contract. The built-in MCP Client remains supported separately.
+Read-only community node for Intesta's public registry. It uses REST through n8n's built-in request helper and needs no Intesta credentials or additional runtime packages. The built-in MCP Client is supported separately.
 
-Read-only community node for Intesta's public registry. [Version 0.1.1 is published on npm](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.1) with GitHub build provenance. It is **not officially verified by n8n**. The submission is at **Changes required** after automated pre-checks. The package uses n8n's built-in request helper and has no installed runtime dependencies or Intesta credentials.
-
-For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta@0.1.1`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
+For self-hosted n8n, use **Settings → Community nodes → Install**, then enter `n8n-nodes-intesta`. If community installation is unavailable, use the [built-in HTTP Request or MCP guide](https://github.com/agentlabbusiness/intesta-public/blob/main/docs/n8n.md#dedicated-community-node).
 
 ## Operations
 - **Search** finds published entries with a query and optional limit/offset under Additional Options.
 - **Get Facts** reads the public facts list for a DNS hostname. This is not a signed passport.
+- **Get Passport** returns the full public passport for a DNS hostname, including facts, evidence freshness, attestation, hash and signature when present. It does not independently verify the signature.
 - **Ask** sends a question in the agent channel and returns the original evidence/refusal envelope. Branch on its `outcome` or `refused`, not text. Only the exact `answered` outcome should be treated as a current answer by default. An unknown domain can be HTTP 404; stale/unattested business outcomes are distinct from transport errors.
 
 Never send credentials, customer records or secrets in search terms or questions. The service URL is fixed to `https://intesta.io`. Access to any authority-protected endpoints, writes, ingestion, evidence mutation, decisions and payments is out of scope.
@@ -28,5 +27,3 @@ The two credential-free demos are `examples/intesta-facts-or-review-v1.json` (bu
 - **Report request failure** receives HTTP or transport errors separately. An unknown domain (HTTP 404) is not the same as a missing fact on a known domain (HTTP 200 refusal).
 
 Use `test/run-matrix-e2e.sh` for the network-isolated real n8n runtime test. With `INTESTA_CORE_CAPTURE` it replays exact synthetic response envelopes captured from the verified PostgreSQL-backed core. Only HTTP 503 and timeout are transport injections. There is no Saim or Apify dependency.
-
-[GitHub publication record](https://github.com/agentlabbusiness/n8n-nodes-intesta/actions/runs/48391170243). npm provenance verifies the source of the package, not the content of an Intesta passport or n8n's approval.
